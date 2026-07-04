@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEATHERLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Current weather, simplified</p>
+      <h1>WEATHERLY</h1>
+      <p class="hero-copy">
+        Enter a city and country, add your OpenWeatherMap API key, and view live weather in a clean, icon-driven layout.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="weather-form-title">
+      <div class="panel-heading">
+        <h2 id="weather-form-title">Weather Lookup</h2>
+        <p>Search current conditions for any city and country combination.</p>
+      </div>
+
+      <form id="weather-form" class="weather-form" novalidate>
+        <div class="field-grid">
+          <label class="field">
+            <span>City</span>
+            <input id="city" name="city" type="text" placeholder="e.g. Tokyo" autocomplete="address-level2">
+          </label>
+
+          <label class="field">
+            <span>Country</span>
+            <input id="country" name="country" type="text" placeholder="e.g. Japan" autocomplete="country-name">
+          </label>
+        </div>
+
+        <label class="field api-field">
+          <span>OpenWeatherMap API Key</span>
+          <input id="apiKey" name="apiKey" type="password" placeholder="Paste your API key here" autocomplete="off">
+          <small>Your key stays in your browser and is never sent anywhere except OpenWeatherMap.</small>
+        </label>
+
+        <div class="form-actions">
+          <button id="submit-button" type="submit">Get Weather</button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="weather-card" class="weather-card is-empty" aria-live="polite">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">&#9729;</div>
+        <h2>Ready for a forecast</h2>
+        <p>Search for a location to see temperature, conditions, humidity, and wind speed.</p>
+      </div>
+
+      <div id="weather-result" class="weather-result" hidden>
+        <div class="result-header">
+          <div>
+            <p class="result-label">Current Conditions</p>
+            <h2 id="location-name">--</h2>
+          </div>
+          <img id="weather-icon" class="weather-icon" src="" alt="">
+        </div>
+
+        <div class="temperature-row">
+          <p id="temperature" class="temperature">--</p>
+          <div>
+            <p id="condition" class="condition">--</p>
+            <p id="condition-detail" class="condition-detail">--</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric">
+            <span class="metric-label">Humidity</span>
+            <strong id="humidity">--</strong>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Wind Speed</span>
+            <strong id="wind-speed">--</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
